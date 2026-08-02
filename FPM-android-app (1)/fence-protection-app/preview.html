@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FPM · NHMP SEW — Android UI Preview</title>
+<style>
+  :root{
+    --bg:#0e1116; --frame:#1b1f27; --screen:#f6fbf7; --ink:#111418;
+    --green:#0b6b47; --green-2:#26c281; --navy:#2c526d; --amber:#7e5700;
+    --green-cont:#c9f2dc; --navy-cont:#cce5f8; --amber-cont:#ffdeac; --err-cont:#f9dedc;
+    --card:#ffffff; --mut:#5c6670; --line:#e3eae6;
+  }
+  *{box-sizing:border-box;font-family:'Segoe UI',Roboto,Arial,sans-serif}
+  body{margin:0;background:radial-gradient(1200px 600px at 50% -100px,#1d2b34,var(--bg));color:#e8eef2;min-height:100vh;padding:36px 18px}
+  h1{font-size:26px;margin:0 0 6px;text-align:center;font-weight:800}
+  .sub{text-align:center;color:#9fb0bb;margin:0 0 8px;font-size:14px}
+  .trends{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0 34px}
+  .trends span{background:#223040;border:1px solid #34495a;color:#bcd0dd;font-size:12px;padding:6px 12px;border-radius:999px}
+  .phones{display:flex;gap:28px;flex-wrap:wrap;justify-content:center;align-items:flex-start}
+  .phone{width:310px;background:var(--frame);border-radius:38px;padding:10px;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+  .screen{background:var(--screen);color:var(--ink);border-radius:30px;overflow:hidden;height:640px;display:flex;flex-direction:column;position:relative}
+  .status{display:flex;justify-content:space-between;padding:10px 18px 4px;font-size:11px;color:#3a4750;font-weight:600}
+  .appbar{padding:10px 18px 8px;display:flex;justify-content:space-between;align-items:center}
+  .appbar b{font-size:16px}
+  .chip{border:1px solid var(--green);color:var(--green);font-size:11px;padding:4px 10px;border-radius:999px;font-weight:600}
+  .body{padding:10px 16px 12px;overflow:hidden;flex:1}
+  h2{font-size:21px;margin:2px 0 2px;font-weight:800}
+  .caption{font-size:12px;color:var(--mut);margin:0 0 12px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+  .kpi{border-radius:22px;padding:12px}
+  .kpi .v{font-size:26px;font-weight:800;margin:4px 0 2px}
+  .kpi .l{font-size:11px;color:#41505c;font-weight:600}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px;margin-bottom:12px}
+  .card h3{margin:0 0 10px;font-size:15px;font-weight:800}
+  .bar{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:10.5px;font-weight:600}
+  .bar .lbl{width:42px}
+  .track{flex:1;height:12px;background:#e7efe9;border-radius:8px;overflow:hidden}
+  .fill{height:100%;border-radius:8px;background:linear-gradient(90deg,var(--green),var(--green-2))}
+  .cta{background:var(--green);border-radius:22px;padding:14px;color:#fff;margin-bottom:12px}
+  .cta h3{margin:0 0 4px;font-size:15px}
+  .cta p{margin:0 0 10px;font-size:11px;opacity:.85}
+  .btn{background:#fff;color:var(--green);border:0;font-weight:800;padding:9px 14px;border-radius:999px;font-size:12px}
+  .btn-p{background:var(--green);color:#fff;border:0;font-weight:800;padding:12px;border-radius:999px;font-size:13px;width:100%}
+  .row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-top:1px dashed var(--line);font-size:12px}
+  .tag{font-size:10px;padding:3px 9px;border-radius:999px;border:1px solid var(--green);color:var(--green);font-weight:700;white-space:nowrap}
+  .tag.warn{border-color:#ba1a1a;color:#ba1a1a}
+  .nav{display:flex;justify-content:space-around;padding:10px 8px 14px;background:#eef5f0;border-top:1px solid var(--line)}
+  .nav div{font-size:9.5px;text-align:center;color:var(--mut);font-weight:600}
+  .nav .on{color:var(--green)}
+  .nav i{display:block;font-size:17px;font-style:normal;margin-bottom:2px}
+  .pills{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+  .pill{font-size:10.5px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:600}
+  .pill.on{background:var(--green);color:#fff;border-color:var(--green)}
+  .doc{font-family:Consolas,monospace;font-size:9.5px;line-height:1.55;background:#fbfdfc;border:1px solid var(--line);border-radius:14px;padding:11px;white-space:pre-wrap;margin:0}
+  .fab{position:absolute;bottom:66px;right:14px;background:var(--green);color:#fff;border-radius:999px;padding:12px 16px;font-weight:800;font-size:12px;box-shadow:0 8px 18px rgba(11,107,71,.4)}
+  .selrow{border:1.5px solid var(--green);border-radius:14px;padding:10px 12px;font-size:12px;font-weight:700;display:flex;justify-content:space-between;margin-bottom:8px}
+  .name{position:absolute;bottom:-24px;width:100%;text-align:center;font-size:13px;color:#9fb0bb;font-weight:600}
+  .phone-wrap{position:relative;padding-bottom:34px}
+</style>
+</head>
+<body>
+  <h1>FPM · NHMP Swat Expressway — Android App</h1>
+  <p class="sub">Native Kotlin + Jetpack Compose · Material 3 Expressive · Gemini 2.5 Flash (with offline intelligence)</p>
+  <div class="trends">
+    <span>Compose-first UI</span><span>Material You dynamic color</span><span>Expressive typography</span>
+    <span>Big corner radii (22–28dp)</span><span>Edge-to-edge</span><span>AI + offline fallback</span><span>Local-first Room DB</span>
+  </div>
+  <div class="phones">
+
+    <!-- DASHBOARD -->
+    <div class="phone-wrap"><div class="phone"><div class="screen">
+      <div class="status"><span>9:41</span><span>▮ ▮ ▮ 🔋</span></div>
+      <div class="appbar"><div style="display:flex;align-items:center;gap:7px"><img src="brand/nhmp_crest.png" style="width:24px;height:24px"><b>FPM · NHMP SEW</b></div><span class="chip">SEW-0123 ⏻</span></div>
+      <div class="body">
+        <h2>Intelligence Dashboard</h2>
+        <p class="caption">Swat Expressway (SEW) · Fence Protection</p>
+        <div class="grid">
+          <div class="kpi" style="background:var(--green-cont)">🧶<div class="v">97 m</div><div class="l">FENCE STOLEN (CUM.)</div></div>
+          <div class="kpi" style="background:var(--err-cont)">🚔<div class="v">3</div><div class="l">ACTIVE FIRS</div></div>
+          <div class="kpi" style="background:var(--navy-cont)">📋<div class="v">5</div><div class="l">INCIDENTS LOGGED</div></div>
+          <div class="kpi" style="background:var(--amber-cont)">🎯<div class="v">KM 9</div><div class="l">CRITICAL HOTSPOT</div></div>
+        </div>
+        <div class="card">
+          <h3>Risk Hotspots by KM</h3>
+          <div class="bar"><span class="lbl">KM 9</span><div class="track"><div class="fill" style="width:81%"></div></div><span>38 m · 2</span></div>
+          <div class="bar"><span class="lbl">KM 13</span><div class="track"><div class="fill" style="width:71%"></div></div><span>32 m · 1</span></div>
+          <div class="bar"><span class="lbl">KM 6</span><div class="track"><div class="fill" style="width:60%"></div></div><span>27 m · 2</span></div>
+        </div>
+        <div class="cta">
+          <h3>✨ Gemini AI Strategy Engine</h3>
+          <p>One-click patrol-shift recommendations for high-risk blind spots.</p>
+          <button class="btn">Run Strategic Deployment</button>
+        </div>
+      </div>
+      <div class="nav">
+        <div class="on"><i>⌂</i>Dashboard</div><div><i>▤</i>Registry</div><div><i>✎</i>Murasla</div><div><i>✨</i>Strategy</div><div><i>▦</i>Report</div>
+      </div>
+    </div></div><div class="name">1 · Strategic Intelligence Dashboard</div></div>
+
+    <!-- REGISTRY -->
+    <div class="phone-wrap"><div class="phone"><div class="screen">
+      <div class="status"><span>9:41</span><span>▮ ▮ ▮ 🔋</span></div>
+      <div class="appbar"><div style="display:flex;align-items:center;gap:7px"><img src="brand/nhmp_crest.png" style="width:24px;height:24px"><b>FPM · NHMP SEW</b></div><span class="chip">SEW-0123 ⏻</span></div>
+      <div class="body">
+        <h2>Incident Registry</h2>
+        <p class="caption">Master database · 5 record(s)</p>
+        <div class="card" style="padding:12px 14px">
+          <b style="font-size:13px">KM 6.9 (NB) · 9 m</b><br>
+          <span style="font-size:11px;color:var(--mut)">Beat 1 · PS Babuzai</span><br>
+          <span style="font-size:11px;color:#ba1a1a;font-weight:700">08 May · FIR: Pending · PPC 379/427/431</span>
+        </div>
+        <div class="card" style="padding:12px 14px">
+          <b style="font-size:13px">KM 13.4 (SB) · 32 m</b><br>
+          <span style="font-size:11px;color:var(--mut)">Beat 3 · PS Kabal</span><br>
+          <span style="font-size:11px;color:var(--green);font-weight:700">02 May · FIR: Registered · PPC 379/427/431</span>
+        </div>
+        <div class="card" style="padding:12px 14px">
+          <b style="font-size:13px">KM 9.8 (NB) · 12 m</b><br>
+          <span style="font-size:11px;color:var(--mut)">Beat 2 · PS Alla Dhand</span><br>
+          <span style="font-size:11px;color:#ba1a1a;font-weight:700">26 Apr · FIR: Pending · PPC 379/427/431</span>
+        </div>
+        <div class="pills"><span class="pill on">Beat 1</span><span class="pill">Beat 2</span><span class="pill">Beat 3</span></div>
+        <div class="pills"><span class="pill on">NB (Northbound)</span><span class="pill">SB (Southbound)</span></div>
+        <div class="pills"><span class="pill on">PS Babuzai</span><span class="pill">PS Alla Dhand</span><span class="pill">PS Kabal</span></div>
+        <button class="btn-p">Save to Registry</button>
+      </div>
+      <div class="fab">＋ Log Incident</div>
+      <div class="nav">
+        <div><i>⌂</i>Dashboard</div><div class="on"><i>▤</i>Registry</div><div><i>✎</i>Murasla</div><div><i>✨</i>Strategy</div><div><i>▦</i>Report</div>
+      </div>
+    </div></div><div class="name">2 · Legal &amp; Operational Registry</div></div>
+
+    <!-- MURASLA -->
+    <div class="phone-wrap"><div class="phone"><div class="screen">
+      <div class="status"><span>9:41</span><span>▮ ▮ ▮ 🔋</span></div>
+      <div class="appbar"><div style="display:flex;align-items:center;gap:7px"><img src="brand/nhmp_crest.png" style="width:24px;height:24px"><b>FPM · NHMP SEW</b></div><span class="chip">SEW-0123 ⏻</span></div>
+      <div class="body">
+        <h2>AI Murasla Drafter</h2>
+        <p class="caption">Formal FIR applications · PPC 379/427/431</p>
+        <div class="selrow">KM 13.4 SB · 32 m · PS Kabal <span>▾</span></div>
+        <div class="pills"><span class="pill on">PPC 379</span><span class="pill on">PPC 427</span><span class="pill on">PPC 431</span></div>
+        <button class="btn-p" style="margin-bottom:10px">✨ Draft Murasla (Gemini 2.5 Flash)</button>
+        <div class="row" style="border:0"><b style="font-size:14px">Murasla</b><span class="tag">Gemini AI</span></div>
+        <pre class="doc">MURASLA — NATIONAL HIGHWAYS &amp; MOTORWAY POLICE
+Swat Expressway (SEW) Sector
+
+To,
+The Station House Officer (SHO),
+PS Kabal
+
+Subject: REQUEST FOR REGISTRATION OF
+FIR — THEFT &amp; DAMAGE OF RIGHT-OF-WAY
+FENCE, SEW AT KM 13.4 (SB)
+
+  1. Location: KM 13.4 (SB), Swat Exp.
+  2. Loss: 32 meters of security fence
+  3. Beat Area: Beat 3
+  4. Discovered: 02 May 2026
+
+ • PPC 379 — Punishment for theft.
+ • PPC 427 — Mischief causing damage.
+ • PPC 431 — Mischief by injury to
+   public road/bridge…</pre>
+      </div>
+      <div class="nav">
+        <div><i>⌂</i>Dashboard</div><div><i>▤</i>Registry</div><div class="on"><i>✎</i>Murasla</div><div><i>✨</i>Strategy</div><div><i>▦</i>Report</div>
+      </div>
+    </div></div><div class="name">3 · ✨ AI Murasla Drafter</div></div>
+
+    <!-- STRATEGY -->
+    <div class="phone-wrap"><div class="phone"><div class="screen">
+      <div class="status"><span>9:41</span><span>▮ ▮ ▮ 🔋</span></div>
+      <div class="appbar"><div style="display:flex;align-items:center;gap:7px"><img src="brand/nhmp_crest.png" style="width:24px;height:24px"><b>FPM · NHMP SEW</b></div><span class="chip">SEW-0123 ⏻</span></div>
+      <div class="body">
+        <h2>Strategy Engine</h2>
+        <p class="caption">Deployment optimization before next shift</p>
+        <div class="kpi" style="background:var(--navy-cont);display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <div><div class="v" style="font-size:17px">97 m lost · 3 FIRs</div><div class="l">TOP ZONE: KM 9</div></div>
+          <span style="font-weight:800">✨ Gemini</span>
+        </div>
+        <button class="btn-p" style="margin-bottom:10px">Run Strategic Deployment Analysis</button>
+        <div class="row" style="border:0"><b style="font-size:14px">Deployment Plan</b><span class="tag">Gemini AI</span></div>
+        <pre class="doc">PRIORITY 'BLIND SPOT' ZONES
+ 1) KM 8–10 (38 m / 2 inc.) — Beat 2
+    • 22:00–04:00 foot patrol, 2 off.
+      ±2 KM around KM 9
+    • 06:00–10:00 mobile cut @ KM 9
+ 2) KM 12–14 (32 m / 1 inc.) — Beat 3
+    • 22:00–04:00 foot patrol…
+
+SAU ROAMING LOOP
+ • 15-min loop: HQ → KM 9 → KM 13
+   → KM 6 → HQ (night, unmarked)
+
+PREVENTION
+ • Weld-and-mark fasteners @ top KMs
+ • Community watch @ interchanges…</pre>
+      </div>
+      <div class="nav">
+        <div><i>⌂</i>Dashboard</div><div><i>▤</i>Registry</div><div><i>✎</i>Murasla</div><div class="on"><i>✨</i>Strategy</div><div><i>▦</i>Report</div>
+      </div>
+    </div></div><div class="name">4 · Gemini AI Strategy Engine</div></div>
+
+  </div>
+  <p class="sub" style="margin-top:34px">Static design mock — the Kotlin/Compose project in this folder is the real, buildable app. Tab 5 (Sector Report) exports a print-ready multi-page PDF.</p>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NHMP SEW — FPM Internal Distribution Letter</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
+  body { margin: 0; background: #20242a; }
+  .page {
+    width: 794px; min-height: 1123px; margin: 24px auto; background: #ffffff;
+    color: #15202b; padding: 46px 54px; position: relative;
+  }
+  .rule { height: 6px; background: linear-gradient(90deg,#0b3d2e,#0b6b47 55%,#c9a227); border-radius: 3px; }
+  header { text-align: center; margin: 18px 0 6px; }
+  header img.crest { width: 108px; height: 108px; object-fit: contain; }
+  header h1 { font-size: 19px; letter-spacing: 2px; margin: 10px 0 2px; color: #0b3d2e; }
+  header h2 { font-size: 13px; font-weight: 600; letter-spacing: 1px; margin: 0; color: #2c526d; }
+  header .tricode { font-size: 10.5px; color: #5c6670; margin-top: 3px; }
+  .meta { display: flex; justify-content: space-between; font-size: 12px; margin: 16px 0 8px; border-top: 1px solid #d8e2dc; border-bottom: 1px solid #d8e2dc; padding: 8px 2px; }
+  .subject { font-size: 13.5px; font-weight: 800; margin: 14px 0 12px; }
+  .subject small { display: block; font-weight: 600; color: #2c526d; margin-top: 2px; }
+  p, li { font-size: 12.3px; line-height: 1.62; }
+  p.body { margin: 8px 0; text-align: justify; }
+  ol.main { margin: 8px 0 8px 22px; padding: 0; }
+  ol.main > li { margin: 5px 0; }
+  ul.sub { margin: 4px 0 6px 20px; padding: 0; list-style: none; }
+  ul.sub li::before { content: "—  "; color: #0b6b47; font-weight: 700; }
+  .qrbox { float: right; width: 168px; text-align: center; margin: 2px 0 8px 16px; border: 1.5px solid #0b6b47; border-radius: 12px; padding: 10px; }
+  .qrbox img { width: 128px; height: 128px; }
+  .qrbox span { font-size: 9.2px; display: block; color: #0b6b47; font-weight: 800; letter-spacing: .5px; margin-top: 6px; }
+  .mono { font-family: Consolas, monospace; font-size: 11px; background: #f2f7f4; border: 1px dashed #9fb8ab; border-radius: 8px; padding: 8px 10px; word-break: break-all; }
+  mark { background: #fff3c4; padding: 0 3px; border-radius: 3px; font-weight: 700; }
+  .notice { border-left: 4px solid #c9a227; background: #fffbe9; padding: 9px 12px; margin: 12px 0; font-size: 11.5px; }
+  .sig { margin-top: 26px; display: flex; justify-content: space-between; align-items: flex-end; }
+  .sig .block { font-size: 12px; line-height: 1.5; }
+  .sig .right { text-align: center; width: 240px; }
+  .sig .right .line { border-top: 1px solid #15202b; margin-top: 44px; padding-top: 5px; font-weight: 700; }
+  footer { position: absolute; bottom: 20px; left: 54px; right: 54px; text-align: center; font-size: 9.5px; color: #6b7680; border-top: 1px solid #d8e2dc; padding-top: 7px; }
+  .wm { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+  .wm img { width: 420px; opacity: 0.045; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="wm"><img src="brand/nhmp_crest.png" alt=""></div>
+  <div class="rule"></div>
+  <header>
+    <img class="crest" src="brand/nhmp_crest.png" alt="NHMP Crest">
+    <h1>NATIONAL HIGHWAYS &amp; MOTORWAY POLICE</h1>
+    <h2>SWAT EXPRESSWAY (SEW) SECTOR — SECTOR COMMANDER'S OFFICE</h2>
+    <div class="tricode">Fence Protection Model (FPM) · Intelligence-Led Right-of-Way Protection</div>
+  </header>
+
+  <div class="meta">
+    <span><b>Ref:</b> NHMP/SEW/FPM/2026-114</span>
+    <span><b>Classification:</b> INTERNAL — OFFICIAL USE ONLY</span>
+    <span><b>Date:</b> 02 August 2026</span>
+  </div>
+
+  <div class="subject">
+    SUBJECT: INTERNAL DISTRIBUTION — FENCE PROTECTION MODEL (FPM) ANDROID APPLICATION, v1.0.0-sew
+    <small>To: All Fence Protection Officers / Beat Staff (Beats 1–3), SEW Sector</small>
+  </div>
+
+  <p class="body">1. The <b>Fence Protection Model (FPM)</b> Android application (version <b>1.0.0-sew</b>, build 1) has been approved for internal field use on the Swat Expressway sector. It replaces manual fence-theft logs with an on-device, AI-augmented registry and instant legal documentation capability. Key functions:</p>
+  <ul class="sub">
+    <li><b>Intelligence Dashboard</b> — cumulative fence loss (meters), active FIR counts, KM-based risk hotspots;</li>
+    <li><b>Incident Registry</b> — KM marker, meters lost, Beat 1–3, NB/SB direction, PS jurisdiction, FIR status;</li>
+    <li><b>AI Murasla Drafter</b> — formal applications to SHOs citing <b>PPC 379 / 427 / 431</b>;</li>
+    <li><b>Strategy Engine</b> — 14-day tactical patrol deployment plans for high-risk blind spots;</li>
+    <li><b>Sector Report</b> — print-ready official document with multi-page PDF export.</li>
+  </ul>
+
+  <div class="qrbox">
+    <img src="brand/download_qr.png" alt="Download QR">
+    <span>SCAN → DOWNLOAD FPM APK</span>
+  </div>
+  <p class="body">2. <b>Installation.</b> Scan the QR code — or visit&nbsp;<mark>https://github.com/YOUR-ORG/fpm-sew/releases</mark> — on your Android phone (Android 8.0 or later) and download <span style="font-family:monospace">app-release.apk</span>. When prompted, allow “Install unknown apps” for your browser (internal sideloading only). On first launch, set your personal <b>Officer ID</b> and <b>Passcode</b>; credentials remain stored on your device only.</p>
+
+  <p class="body">3. <b>Integrity check (mandatory).</b> Before installation, verify the package SHA-256 matches the value below. Any officer receiving the APK from an unofficial channel must report it to the Sector Control Room immediately.</p>
+  <div class="mono">SHA-256 (app-release.apk) = <mark>[PASTE 64-CHAR CHECKSUM — see §7]</mark></div>
+
+  <p class="body">4. <b>Data handling.</b> All registry data is stored locally on the device (Room database); no data leaves the device. The Gemini AI drafting features are optional and require the official issued API key — without it, all functions remain available offline. Do not forward device backups or exported reports to external parties without authorisation.</p>
+
+  <p class="body">5. <b>Reporting.</b> All thefts still require Murasla generation per incident and FIR follow-up at the concerned Police Station (PS Babuzai / PS Alla Dhand / PS Kabal). The Sector In-charge shall run the Strategic Deployment analysis before each night shift.</p>
+
+  <div class="notice"><b>Note:</b> Items highlighted in amber — release URL, checksum, contact and signatory — must be finalized by the issuing office before photocopying. Five demo incidents are pre-seeded for orientation; delete after familiarisation.</div>
+
+  <p class="body">6. Queries and defect reports: <mark>[ICT Cell contact / Sector Control Room]</mark>.</p>
+  <p class="body">7. <mark>[Issuing office: compute checksum — Windows: certutil -hashfile app-release.apk SHA256 · Android: use “Checksum” app · then replace §3]</mark></p>
+
+  <div class="sig">
+    <div class="block">
+      <b>Distribution:</b> Beats 1–3, SEW Sector<br>
+      <b>CC:</b> SHO PS Babuzai · SHO PS Alla Dhand (liaison)<br>
+      <b>Encl:</b> FPM User Note (in-app)
+    </div>
+    <div class="right">
+      <div class="line">(<mark>Rank &amp; Name</mark>)<br>Sector Commander — Swat Expressway<br>for National Highways &amp; Motorway Police</div>
+    </div>
+  </div>
+
+  <footer>NHMP SEW · FPM v1.0.0-sew · This letter is computer-generated; amber placeholders must be completed prior to official circulation.</footer>
+</div>
+</body>
+</html>
